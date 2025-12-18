@@ -1,0 +1,55 @@
+            if (config_flags%dyn_lightning_option.eq.1)then   
+            CALL   calc_lpi_new( &
+                     W=w,                              &
+                     PI_PHY=pi_phy, RHO_PHY=rho,             &
+                     TH_PHY=TH,P_PHY=p,                  &
+                     DZ8w=dz8w,                            &
+                     QC=qc_curr,                         &
+                     QR=qr_curr,                         &
+                     QI=qi_curr,                         &
+                     QS=qs_curr,                         &
+                     QG=qg_curr,                         &
+                     lpi2d = lpi2d,      &
+                     lpi3d = lpi3d      &
+                 ,IDS=ids,IDE=ide, JDS=jds,JDE=jde, KDS=kds,KDE=kde &
+                 ,IMS=ims,IME=ime, JMS=jms,JME=jme, KMS=kms,KME=kme &
+                 ,ITS=its,ITE=ite, JTS=jts,JTE=jte, KTS=kts,KTE=kte)
+            CALL   calc_dyn_pe(dx=dx,dy=dy, &
+                     W=w,                              &
+                     PI_PHY=pi_phy, RHO_PHY=rho,             &
+                     TH_PHY=TH,P_PHY=p,                  &
+                     DZ8w=dz8w,                            &
+                     QC=qc_curr,                         &
+                     QR=qr_curr,                         &
+                     QI=qi_curr,                         &
+                     QS=qs_curr,                         &
+                     QG=qg_curr,                         &
+                     light_pe=light_pe_curr,                         &
+                     light_ne=light_ne_curr,                         &
+                     light_neu=light_neu_curr,                         &
+                     dt=dt &
+                 ,coul_pos=config_flags%coul_pos  &
+                 ,coul_neg=config_flags%coul_neg  &
+                 ,coul_neu=config_flags%coul_neu  &
+                 ,IDS=ids,IDE=ide, JDS=jds,JDE=jde, KDS=kds,KDE=kde &
+                 ,IMS=ims,IME=ime, JMS=jms,JME=jme, KMS=kms,KME=kme &
+                 ,ITS=its,ITE=ite, JTS=jts,JTE=jte, KTS=kts,KTE=kte)
+             CALL   calcstroke(dx=dx,dy=dy,&
+                     W=w,                              &
+                     PI_PHY=pi_phy, RHO_PHY=rho,             &
+                     TH_PHY=TH,P_PHY=p,                  &
+                     DZ8w=dz8w,                            &
+                     light_pe=light_pe_curr,                         &
+                     light_ne=light_ne_curr,                         &
+                     light_neu=light_neu_curr,                         &
+                     lpos=lpos,lneg=lneg,lneu=lneu  &
+                 ,j_pos=config_flags%j_pos  &
+                 ,j_neg=config_flags%j_neg  &
+                 ,j_neu=config_flags%j_neu  &
+                 ,IDS=ids,IDE=ide, JDS=jds,JDE=jde, KDS=kds,KDE=kde &
+                 ,IMS=ims,IME=ime, JMS=jms,JME=jme, KMS=kms,KME=kme &
+                 ,ITS=its,ITE=ite, JTS=jts,JTE=jte, KTS=kts,KTE=kte)
+              END IF
+             ELSE
+                CALL wrf_error_fatal ( 'arguments not present for calling dynamic lightning scheme' )
+             ENDIF

@@ -18,6 +18,7 @@ include registry.lake
 include registry.ssib
 include registry.noahmp
 include registry.sbm
+include registry.dyn_light
 include registry.polrad
 include registry.afwa
 include registry.rasm_diag

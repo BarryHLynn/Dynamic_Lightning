@@ -1,0 +1,1 @@
+    CHARACTER (LEN=*), PARAMETER :: commit_version = 'git commit be5b22e90697c3992c3a8418b76db2adc7580850 5 files changed, 99 insertions(+), 2 deletions(-)'
